@@ -2,7 +2,7 @@
 CLI entry point: load (x, y) samples from Excel, Lagrange-interpolate, classify shape.
 
 Usage::
-    python main.py data.xlsx
+    python -m lagrange_interpolation path/to/data.xlsx
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 from pandas.errors import EmptyDataError
 
-from classifier import R2_STRONG_THRESHOLD, classify_function, format_r2_line
-from interpolation import (
+from .classifier import R2_STRONG_THRESHOLD, classify_function, format_r2_line
+from .interpolation import (
     evaluate_polynomial,
     format_polynomial_human_readable,
     lagrange_polynomial,
@@ -104,15 +104,15 @@ def load_xy_from_excel(path: str) -> tuple[np.ndarray, np.ndarray]:
         raise ValueError("The spreadsheet appears to be empty.")
 
     try:
-        cx = _first_column_label(df.columns, "x")
-        cy = _first_column_label(df.columns, "y")
+        x_column_key = _first_column_label(df.columns, "x")
+        y_column_key = _first_column_label(df.columns, "y")
     except ValueError as exc:
         raise ValueError(
             "Expected column headers 'x' and 'y' on row 1 (case-insensitive). "
             f"Found: {list(df.columns)}"
         ) from exc
 
-    xy = df[[cx, cy]].copy()
+    xy = df[[x_column_key, y_column_key]].copy()
     xy.columns = ["x", "y"]
     xy["x"] = pd.to_numeric(xy["x"], errors="coerce")
     xy["y"] = pd.to_numeric(xy["y"], errors="coerce")
@@ -175,7 +175,10 @@ def main(argv: list[str] | None = None) -> int:
     _configure_stdout_text()
     args = argv if argv is not None else sys.argv[1:]
     if len(args) != 1:
-        print("Usage: python main.py <path-to-excel>", file=sys.stderr)
+        print(
+            "Usage: python -m lagrange_interpolation <path-to-excel>",
+            file=sys.stderr,
+        )
         return 1
 
     path = args[0]

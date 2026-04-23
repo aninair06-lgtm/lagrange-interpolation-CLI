@@ -72,7 +72,7 @@ The usual caveat applies: as **n** grows, high-degree polynomial interpolation c
 | `src/lagrange_interpolation/__main__.py` | `python -m lagrange_interpolation` entry |
 | `examples/motor_learning_curve.xlsx` | Example workbook (uneven trial spacing) |
 | `pyproject.toml` | Package metadata and dependencies |
-| `requirements.txt` | Pinned dependencies for `pip install -r` workflows |
+| `requirements.txt` | Pinned versions (same pins as `pyproject.toml`; optional reference) |
 | `LICENSE` | MIT |
 
 ## License
